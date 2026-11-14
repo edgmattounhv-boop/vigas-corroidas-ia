@@ -1,0 +1,20 @@
+# Archivos de sesión de RStudio y R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Credenciales y variables de entorno: NUNCA se suben
+.Renviron
+.env
+*.pem
+
+# Salidas de Quarto (se regeneran al renderizar)
+/.quarto/
+*_files/
+propuesta.html
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+~$*

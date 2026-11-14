@@ -1,0 +1,116 @@
+---
+title: "Capacidad residual a flexión de vigas de concreto armado corroídas"
+subtitle: "Documento inicial del proyecto · Ciencia de datos e IA aplicada (UPeU)"
+author: "Edgar Grimaldo Matto Pablo"
+date: 2026-11-14
+lang: es
+bibliography: referencias.bib
+format:
+  html:
+    toc: true
+    toc-title: "Contenido"
+    number-sections: true
+    code-fold: show
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+## Propósito
+
+Este documento acompaña al proyecto desde su inicio y se irá completando sesión a sesión. En esta primera versión presenta la pregunta de investigación, describe la base de datos y muestra una primera exploración. La propuesta completa está en `docs/Propuesta_inicial_vigas_corroidas_IA.pdf`.
+
+**Título provisional:** Evaluación de la capacidad residual a flexión de vigas de concreto armado corroídas con aprendizaje automático: límites inferiores confiables y validación por programa experimental para la toma de decisiones en campo.
+
+## Pregunta de investigación
+
+¿Qué tan bien estima el método de flexión de la Norma E.060 y del ACI 318 la capacidad residual de las vigas de concreto armado corroídas, y puede un modelo de aprendizaje automático, puesto a prueba con programas experimentales que no vio durante su entrenamiento, ofrecer un límite inferior de esa capacidad en el que el ingeniero pueda confiar para tomar decisiones?
+
+Las hipótesis de trabajo están registradas, con fecha, en `docs/hipotesis_registradas.md`.
+
+## Los datos
+
+Se usa la base abierta de @matthews2023, con 804 ensayos de vigas corroídas reunidos de 54 programas experimentales. Sus autores la emplearon para entrenar modelos predictivos [@matthews2024].
+
+```{r}
+#| label: lectura
+library(readr)
+library(dplyr)
+library(stringr)
+library(ggplot2)
+
+vigas_raw <- read_csv(file.path("data", "raw", "Database.csv"),
+                      show_col_types = FALSE, name_repair = "unique_quiet")
+
+# Nombres de columna simples
+limpiar_nombres <- function(x) {
+  x |>
+    str_replace_all("η", "eta") |>
+    str_replace_all("μ", "mu") |>
+    str_replace_all("Δ", "delta") |>
+    str_replace_all("ρ", "rho") |>
+    iconv(to = "ASCII//TRANSLIT") |>
+    str_to_lower() |>
+    str_replace_all("[^a-z0-9]+", "_") |>
+    str_replace_all("^_|_$", "")
+}
+names(vigas_raw) <- limpiar_nombres(names(vigas_raw))
+
+# Quitar filas y columnas vacías heredadas de Excel (decisión D04)
+vigas <- vigas_raw |>
+  filter(!is.na(no)) |>
+  select(where(~ !all(is.na(.x)))) |>
+  mutate(programa = str_trim(str_extract(author_specimen_id, "^[^,]+")),  # D05
+         razon_exp_aci = mmax_exp_knm / maci_knm)
+```
+
+El archivo original trae `r nrow(vigas_raw)` filas y `r ncol(vigas_raw)` columnas, pero solo `r nrow(vigas)` vigas y `r ncol(vigas) - 2` variables tienen información. Las vigas provienen de `r n_distinct(vigas$programa)` programas experimentales.
+
+```{r}
+#| label: tbl-metodo
+#| tbl-cap: "Vigas por método de corrosión"
+vigas |>
+  mutate(metodo = recode(str_trim(corrosion_method),
+                         C = "Control (sin corrosión)",
+                         IC = "Corriente impresa",
+                         EI = "Exposición ambiental",
+                         N = "Natural")) |>
+  count(metodo, name = "vigas") |>
+  arrange(desc(vigas)) |>
+  knitr::kable()
+```
+
+## Primera mirada al problema
+
+La @fig-razon compara el momento medido en cada ensayo con el momento teórico de la viga sin corrosión según el ACI 318, calculado por los autores de la base. La línea discontinua marca el punto en que ambos coinciden.
+
+```{r}
+#| label: fig-razon
+#| fig-cap: "Momento experimental dividido entre el momento ACI sin corrosión, según la pérdida de masa del acero."
+vigas |>
+  filter(!is.na(mass_loss_tensile_bars_etam)) |>
+  ggplot(aes(mass_loss_tensile_bars_etam, razon_exp_aci)) +
+  geom_hline(yintercept = 1, linetype = "dashed", colour = "grey40") +
+  geom_point(alpha = 0.4, colour = "#2E4A7A") +
+  labs(x = "Pérdida de masa del acero de tracción (%)",
+       y = "Momento experimental / momento ACI") +
+  theme_minimal(base_size = 11)
+```
+
+```{r}
+#| label: control
+control <- vigas |> filter(str_trim(corrosion_method) == "C")
+```
+
+En las `r nrow(control)` vigas de control, sin corrosión, la relación tiene una mediana de `r format(round(median(control$razon_exp_aci), 2), decimal.mark = ",")` y un coeficiente de variación de `r format(round(sd(control$razon_exp_aci) / mean(control$razon_exp_aci), 2), decimal.mark = ",")`. Es decir, el método normativo ya es conservador y disperso antes de que aparezca la corrosión, lo que respalda la necesidad de medir su error y corregirlo.
+
+## Próximos pasos
+
+- **Sesión 2:** diagnóstico de calidad, armonización de categorías, conversión de la resistencia en cubos a cilindros, diccionario de datos con el origen de cada valor (medido, estimado o asumido) y selección de la muestra de análisis.
+- **Sesión 3:** análisis exploratorio y cálculo del momento normativo con el área y la resistencia del acero reducidas.
+
+## Referencias
+
+::: {#refs}
+:::

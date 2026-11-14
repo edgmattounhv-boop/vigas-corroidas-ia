@@ -1,0 +1,6 @@
+id,fecha,etapa,decision,justificacion,registros_afectados
+D01,2026-11-14,Adquisicion,"Usar la base de Matthews et al. (2023), versión 1.0.0, descargada de Zenodo","Datos experimentales reales, con DOI, licencia CC BY 4.0 y manual de variables",804 vigas
+D02,2026-11-14,Adquisicion,"Descartar el RC Beam Capacity Optimization Dataset de Kaggle","Procedencia no documentada e indicios de datos sintéticos: distribuciones uniformes, una columna duplicada y capacidades unas ocho veces mayores que las teóricas",3234 registros
+D03,2026-11-14,Adquisicion,"Conservar la base original sin modificar en data/raw y registrar su suma MD5","Garantizar el linaje de los datos y poder verificar que el original no cambió",2 archivos
+D04,2026-11-14,Lectura,"Eliminar al leer las filas sin número de registro y las columnas completamente vacías","Son restos del formato Excel sin información: el archivo trae 906 filas y 80 columnas, pero solo 804 vigas y 60 variables tienen datos",102 filas y 20 columnas
+D05,2026-11-14,Lectura,"Definir el programa experimental como el texto anterior a la primera coma del campo Author, Specimen ID","Es el identificador de origen que permite la validación por programa; produce 54 programas, igual que lo declarado por los autores",804 vigas
