@@ -1,6 +1,6 @@
 Modelo,AUC en examen final,«Si» no detectados,Falsas alarmas
 Elastic Net,0.889,16,12
 Random Forest,0.93,19,7
-Red sin freno,0.891,17,10
+Red sin freno,0.89,17,10
 Red con freno,0.882,19,12
 Red elegida,0.882,19,12

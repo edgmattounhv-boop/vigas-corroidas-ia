@@ -1,5 +1,5 @@
 modelo,cv_media,cv_desv,prueba
-Elastic Net,0.9434,0.0321,0.8969
+Elastic Net,0.9435,0.0319,0.8969
 Random Forest,0.9455,0.0285,0.9319
 XGBoost,0.9451,0.0293,0.9192
 LightGBM,0.949,0.0252,0.9207
