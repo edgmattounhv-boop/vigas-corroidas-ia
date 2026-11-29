@@ -1,0 +1,5 @@
+Modelo,Validación,AUC media,Variación
+Elastic Net,Al azar (5 pliegues),0.932,0.029
+Elastic Net,Programas fuera (5 grupos),0.63,0.161
+Random Forest,Al azar (5 pliegues),0.942,0.02
+Random Forest,Programas fuera (5 grupos),0.597,0.16

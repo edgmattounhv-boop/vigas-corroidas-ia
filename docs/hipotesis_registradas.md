@@ -36,3 +36,11 @@ Este archivo fija las hipótesis antes de cualquier análisis inferencial. Su fe
 2. Una exploración rápida sugirió que la dispersión de esa relación aumenta con la pérdida de masa.
 
 Por eso H1 se formula sobre el desempeño del factor de corrección en programas no usados para calibrarlo, que aún no se ha evaluado. H2 y H3 se basan solo en la literatura.
+
+## Agregado del 2026-11-28 · Pregunta de trabajo de la Unidad II
+
+Este agregado no modifica las hipótesis anteriores. Para las tareas de las sesiones 5 y 6, la consigna exige una respuesta de dos resultados. Por eso, en esta unidad trabajo una pregunta más acotada, que se desprende de la principal:
+
+> ¿Puede un modelo de aprendizaje automático, a partir de la geometría, los materiales y el nivel de corrosión, identificar las vigas en las que el método de flexión de la Norma E.060 / ACI 318 (con el área corroída y la fluencia original del acero) sobrestima la capacidad residual?
+
+La pregunta principal, el factor de corrección (H1) y los límites inferiores (H3) siguen pendientes para la Unidad III. La comparación entre validación al azar y validación por programa (H2) se adelantó como complemento: ver `notebooks/S56_complementos_figuras.ipynb` y la decisión D29.

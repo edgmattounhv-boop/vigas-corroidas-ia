@@ -1,0 +1,307 @@
+---
+title: "Protocolo de preparación de datos y análisis exploratorio orientado a hipótesis"
+subtitle: "Producto de la Unidad I · Capacidad residual a flexión de vigas de concreto armado corroídas"
+author: "Edgar Grimaldo Matto Pablo"
+date: 2026-11-14
+lang: es
+bibliography: referencias.bib
+csl: apa.csl
+format:
+  html:
+    toc: true
+    toc-title: "Contenido"
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+    code-tools:
+      source: true
+      toggle: false
+    fig-width: 7
+    fig-height: 4
+    theme: cosmo
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: configuracion
+library(readr); library(dplyr); library(tidyr); library(stringr)
+library(ggplot2); library(knitr)
+source(file.path("R", "funciones.R"))
+options(knitr.kable.NA = "")
+
+v    <- readRDS(file.path("data", "processed", "vigas_curadas.rds"))
+prog <- read_csv(file.path("data", "external", "programas_experimentales.csv"),
+                 show_col_types = FALSE)
+pasos <- read_csv(file.path("data", "processed", "resumen_preparacion.csv"),
+                  show_col_types = FALSE)
+reg  <- read_csv(file.path("docs", "registro_decisiones.csv"), show_col_types = FALSE)
+dic  <- read_csv(file.path("docs", "diccionario_datos.csv"), show_col_types = FALSE)
+
+coma <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",")
+tema <- theme_minimal(base_size = 11) +
+  theme(plot.title = element_text(face = "bold", size = 11),
+        plot.caption = element_text(colour = "grey40", size = 8))
+fuente <- "Fuente: elaboración propia con datos de Matthews et al. (2023)."
+
+ctrl <- filter(v, corrosion_method == "C")
+corr <- filter(v, corrosion_method != "C")
+v <- v |> mutate(tramo = cut(mass_loss_tensile_bars_etam, c(-0.1, 0, 5, 10, 20, 30, 70),
+                             labels = c("0", "0–5", "5–10", "10–20", "20–30", "> 30")))
+```
+
+# Contexto y pregunta de investigación
+
+Cuando el acero de una viga se corroe, la viga pierde capacidad: los cloruros reducen la sección de las barras, su ductilidad y su adherencia con el concreto [@du2005; @zhu2014; @angst2018]. Para decidir si una viga corroída se mantiene, se restringe o se refuerza, el ingeniero suele aplicar el método de flexión de la Norma E.060 y el ACI 318 descontando el acero perdido [@e0602009; @aci2019], sin saber cuánto se equivoca ese cálculo. Los modelos de aprendizaje automático publicados predicen esta capacidad con alta precisión [@matthews2024], pero se validan mezclando al azar vigas de un mismo programa experimental, lo que puede inflar su desempeño [@kapoor2023], y entregan un valor único en lugar de un límite inferior con confiabilidad conocida [@allaix2015].
+
+**Pregunta de investigación.** ¿Qué tan bien estima el método de flexión de la E.060 y el ACI 318 la capacidad residual de vigas de concreto armado corroídas, y puede un modelo de aprendizaje automático, puesto a prueba con programas experimentales que no vio durante su entrenamiento, ofrecer un límite inferior de esa capacidad en el que el ingeniero pueda confiar?
+
+Las tres hipótesis se registraron con fecha antes de cualquier análisis inferencial (`docs/hipotesis_registradas.md`):
+
+- **H1.** El error del método normativo no es constante: depende del nivel de corrosión.
+- **H2.** Validar al azar sobrestima el desempeño de los modelos, porque las vigas de un mismo programa comparten condiciones [@roberts2017].
+- **H3.** Un límite inferior por predicción conformal solo alcanza la confiabilidad declarada si se calibra respetando los programas [@lei2018; @angelopoulos2023].
+
+Este reporte no pone a prueba las hipótesis, lo que corresponde a la Unidad II, sino que prepara los datos y busca en ellos evidencia exploratoria a favor o en contra de cada una.
+
+# Fuentes de datos y consideraciones éticas
+
+## Fuentes y linaje
+
+```{r}
+#| label: datos-programas
+n_doi   <- sum(!is.na(prog$doi) & prog$doi != "")
+```
+
+Se integran dos fuentes. La principal es la base de @matthews2023 (Zenodo, licencia CC BY 4.0), con 804 ensayos de flexión de 54 programas experimentales de 14 países, descargada el 14 de noviembre de 2026 y conservada intacta junto con su suma MD5. La segunda es una **tabla de programas experimentales** construida en este proyecto (`data/external/programas_experimentales.csv`), que asocia cada uno de los 54 programas con el artículo que publicó sus ensayos. Las referencias completas se tomaron de la lista bibliográfica de @matthews2024, que cita los 54 programas, y el DOI de cada artículo se confirmó en el portal del editor o en bases bibliográficas en línea: `r n_doi` de los 54 programas tienen DOI confirmado; los `r 54 - n_doi` restantes son actas de congreso, capítulos o artículos cuyo DOI no se pudo localizar, y se citan con su referencia completa. La @fig-linaje resume el recorrido de los datos.
+
+```{mermaid}
+%%| label: fig-linaje
+%%| fig-cap: "Linaje de los datos: de la base original al dataset curado."
+flowchart LR
+  A["Database.csv<br/>Zenodo · 906 × 80"] --> B["04_preparacion_datos.R"]
+  C["programas_experimentales.csv<br/>54 programas · DOI"] --> B
+  B --> D["vigas_curadas.csv / .rds<br/>697 × 77"]
+  B --> E["resumen_preparacion.csv"]
+  D --> F["05_diccionario_datos.R"]
+  F --> G["diccionario_datos.xlsx"]
+  D --> H["Este reporte"]
+```
+
+## Consideraciones éticas
+
+La base no contiene datos personales: cada registro describe un espécimen de laboratorio y los únicos nombres son los de autores de artículos publicados. Por eso no se requiere consentimiento informado ni se aplica la Ley N.° 29733. La licencia CC BY 4.0 exige citar a los autores e indicar los cambios, lo que se cumple con la cita en todos los productos y con el registro de decisiones. Los datos crudos no se editan nunca: todo cambio se hace por código.
+
+# Limpieza e integración
+
+La @tbl-flujo muestra cómo cambia el número de casos en cada paso del script `R/04_preparacion_datos.R`, que se ejecuta de inicio a fin sin intervención manual.
+
+```{r}
+#| label: tbl-flujo
+#| tbl-cap: "Número de vigas y variables en cada paso de la preparación."
+kable(pasos, col.names = c("Paso", "Vigas", "Variables"))
+```
+
+**Nulos.** Las celdas «N/A» significan «no aplica» según el manual de los autores (por ejemplo, el ciclo de humedecimiento en vigas saturadas) y se convirtieron en faltantes (D09). No se imputó nada en esta etapa (D23): la imputación se ajusta con los datos y, para evitar fuga de información, se hará dentro de la validación cruzada en la Unidad II. Los faltantes que quedan se concentran en variables secundarias: densidad de corriente (`r sum(is.na(v$corrosion_current_density_icorr_mua_cm2))` vigas), duración (`r sum(is.na(v$duration_days))`) y resistencia última del acero (`r sum(is.na(v$fsu_long_bars_mpa))`).
+
+**Categorías.** Se unificaron variantes de escritura de una misma categoría, como «Cube» y «Cubic» o «H-180» y «H_180» (D08), y se corrigió un error tipográfico en el nombre de un programa (D10).
+
+**Duplicados.** No se eliminaron vigas (D12). `r sum(v$n_replicas > 1)` vigas pertenecen a grupos de réplicas con entradas idénticas, y `r sum(v$flag_fila_repetida)` son idénticas incluso en el momento medido, lo que indica que algunos programas reportaron valores promedio por condición de ensayo. Ambas situaciones quedan marcadas porque afectan la validación (sección 5.2).
+
+**Atípicos.** Se marcaron, sin eliminarlos, las vigas cuya relación entre el momento experimental y el normativo cae fuera de los límites de Tukey en escala logarítmica [@tukey1977] o con pérdida de masa superior al 50 % (D20): `r sum(v$flag_atipico)` vigas. Los extremos pueden ser precisamente el fenómeno que se estudia.
+
+**Procedencia.** Las notas de texto libre de los autores se convirtieron en ocho marcas legibles por máquina (D11), la acción FAIR comprometida en la propuesta [@wilkinson2016]. La más importante revela que en **`r sum(v$flag_eta_faraday)` vigas, todas de Mangat y Elgarf (1999), la pérdida de masa no se midió, sino que se calculó con la ley de Faraday**. Como esa es la variable central del estudio, se usará como criterio de sensibilidad en todos los análisis.
+
+**Integración.** La tabla de programas se unió a la base con relación muchos a uno verificada: ningún programa está repetido en la tabla y todas las vigas encontraron su programa (D16).
+
+El registro completo de las 24 decisiones está en el anexo A.
+
+# Ingeniería de características
+
+**Resistencia del concreto.** En `r sum(v$flag_fc_convertida)` vigas, f'c se midió en cubo. Como la E.060 y el ACI 318 usan la resistencia en cilindro, se aplicó el factor 0,80, que corresponde a la relación promedio entre ambas resistencias en la tabla 3.1 del Eurocódigo 2 [@cen2004] (D17). En las vigas de control, después de la conversión la relación momento experimental/normativo queda prácticamente igual en ambos grupos (mediana 1,15 en cubo y 1,14 en cilindro), lo que sugiere que la conversión es adecuada.
+
+**Variables derivadas (D18).** Se calcularon el peralte efectivo *d*, el área inicial y corroída del acero de tracción, la esbeltez de corte *a/d*, la cuantía corroída *ρc* y el índice mecánico *ωc = ρc·fy/f'c*, además del logaritmo del momento experimental, cuya escala va de 0,2 a 162 kN·m.
+
+**Momento normativo (D19).** Se programó el método de flexión de la E.060 y el ACI 318 por compatibilidad de deformaciones, con el bloque rectangular equivalente y el acero en compresión. Antes de usarlo se verificó contra el momento teórico de los autores (MACI) en las vigas de control (@fig-verificacion).
+
+```{r}
+#| label: fig-verificacion
+#| fig-cap: "Verificación del cálculo propio contra el momento teórico de los autores en las 129 vigas de control."
+dif <- ctrl$mn_verificacion_knm / ctrl$maci_knm - 1
+ggplot(ctrl, aes(maci_knm, mn_verificacion_knm,
+                 colour = programa == "Ma et al. (2013)")) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_point(alpha = 0.7, size = 1.8) +
+  scale_x_log10() + scale_y_log10() +
+  scale_colour_manual(values = c("FALSE" = "#2E4A7A", "TRUE" = "#d95f02"),
+                      labels = c("Otros programas", "Ma et al. (2013)"), name = NULL) +
+  labs(title = "El cálculo propio reproduce el momento teórico de los autores",
+       x = "Momento teórico de los autores, MACI (kN·m, escala log)",
+       y = "Momento calculado en este proyecto (kN·m, escala log)", caption = fuente) +
+  tema + theme(legend.position = "bottom")
+```
+
+El cálculo propio coincide con MACI dentro de ±2 % en el `r round(100 * mean(abs(dif) <= 0.02))` % de las vigas de control, y en el `r round(100 * mean(abs(dif[ctrl$programa != "Ma et al. (2013)"]) <= 0.02))` % si se excluye el programa de Ma et al. (2013), donde la diferencia es sistemática (alrededor de +24 %) y no puede explicarse con los datos disponibles. Con el cálculo verificado se obtuvo el momento normativo con corrosión en dos variantes: **A**, con área y fluencia reducidas, tal como se planteó en la hipótesis H1; y **B**, con área reducida y la fluencia original reconstruida invirtiendo el modelo empírico de los autores (D22). La variante B se agregó porque reducir a la vez el área y la fluencia podría contar dos veces la pérdida de sección.
+
+**Codificación y escalamiento.** Las variables categóricas (método de corrosión, disposición del refuerzo, tipo de barra, anclaje) se codificarán con variables indicadoras, y las numéricas se estandarizarán, en ambos casos dentro de cada partición de entrenamiento de la Unidad II.
+
+**Reducción de dimensionalidad y selección.** En la actividad de la sesión 3 se comparó el modelado con y sin PCA en validación por programa: el bosque aleatorio bajó de R² = 0,84 con las 30 variables originales a 0,69 con los componentes que reúnen el 90 % de la varianza, porque el PCA ordena por varianza y no por relación con la respuesta [@jolliffe1982; @jolliffe2016]. Por eso el PCA se usa como diagnóstico y no como entrada (D06). Tampoco se aplicaron Boruta ni RFE: seleccionar variables con toda la base antes de validar produce sesgo de selección [@ambroise2002], así que la selección se hará dentro de la validación (D24). Sí se eliminó una redundancia física evidente: la profundidad de penetración, calculada por los autores a partir de la pérdida de masa (D07).
+
+# Análisis exploratorio orientado a hipótesis
+
+## H1: el error de la norma depende del nivel de corrosión
+
+```{r}
+#| label: fig-h1
+#| fig-cap: "Relación entre el momento experimental y el normativo según la pérdida de masa, en las dos variantes del cálculo. La curva es un suavizado LOESS."
+#| fig-height: 4.2
+h1 <- v |>
+  select(mass_loss_tensile_bars_etam, corrosion_method,
+         `A: área y fluencia reducidas` = razon_exp_norma,
+         `B: solo área reducida` = razon_exp_norma_as) |>
+  pivot_longer(3:4, names_to = "variante", values_to = "razon")
+ggplot(h1, aes(mass_loss_tensile_bars_etam, razon)) +
+  geom_hline(yintercept = 1, linetype = "dashed", colour = "grey40") +
+  geom_point(aes(colour = corrosion_method), alpha = 0.45, size = 1.3) +
+  geom_smooth(method = "loess", se = TRUE, colour = "black", linewidth = 0.7) +
+  facet_wrap(~ variante) +
+  scale_y_log10() +
+  scale_colour_manual(values = c(C = "grey55", IC = "#2E4A7A", EI = "#1b9e77", N = "#d95f02"),
+                      labels = c(C = "Control", IC = "Corriente impresa",
+                                 EI = "Ambiental", N = "Natural"), name = "Corrosión") +
+  labs(title = "El error del método normativo cambia con la corrosión",
+       x = "Pérdida de masa del acero de tracción (%)",
+       y = "Mexp / Mn normativo (escala log)", caption = fuente) +
+  tema + theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: tbl-h1
+#| tbl-cap: "Relación momento experimental/normativo por tramo de pérdida de masa: mediana y desviación estándar del logaritmo (dispersión)."
+tabla_h1 <- v |>
+  group_by(tramo) |>
+  summarise(n = n(),
+            med_A = median(razon_exp_norma), dis_A = sd(log(razon_exp_norma)),
+            med_B = median(razon_exp_norma_as), dis_B = sd(log(razon_exp_norma_as))) |>
+  mutate(across(med_A:dis_B, ~ coma(.x)))
+kable(tabla_h1, col.names = c("Pérdida de masa (%)", "n", "Mediana A", "Dispersión A",
+                              "Mediana B", "Dispersión B"), align = "lrrrrr")
+rho_a  <- cor(corr$mass_loss_tensile_bars_etam, corr$razon_exp_norma, method = "spearman")
+sinF   <- filter(corr, !flag_eta_faraday)
+rho_aF <- cor(sinF$mass_loss_tensile_bars_etam, sinF$razon_exp_norma, method = "spearman")
+```
+
+**Patrón.** La relación no es constante en ninguna de las dos variantes (@fig-h1, @tbl-h1). En la variante A crece con la corrosión: la mediana pasa de 1,14 en las vigas sin corrosión a 1,71 entre 20 y 30 % de pérdida, con una correlación de Spearman de `r coma(rho_a)` en las vigas corroídas, que baja a `r coma(rho_aF)` si se excluyen las vigas con pérdida de masa teórica. Es decir, reducir a la vez el área y la fluencia hace al método cada vez más conservador, lo que es coherente con contar dos veces la pérdida de sección. En la variante B la mediana se mantiene cerca de 1 hasta el 30 % y cae a 0,71 por encima de ese nivel, donde el método deja de ser conservador, aunque con solo 25 vigas. En ambas variantes la dispersión aumenta con la corrosión: en escala logarítmica pasa de 0,21 en las vigas sin corrosión a 0,44 (variante A) y 0,56 (variante B) por encima del 30 % de pérdida, como cabría esperar si las picaduras concentran la pérdida de sección [@zhu2014].
+
+**Conclusión provisional: la apoya.** El error del método normativo depende del nivel de corrosión, en su sesgo y en su dispersión, y la forma de esa dependencia cambia según cómo se trate la fluencia del acero. La prueba formal de H1, que compara un factor de corrección único con uno variable en programas no usados para calibrarlo, se hará en la Unidad II.
+
+## H2: las vigas de un mismo programa se parecen entre sí
+
+```{r}
+#| label: fig-h2
+#| fig-cap: "Relación momento experimental/normativo (variante A) en los 20 programas con más vigas, ordenados por su mediana."
+#| fig-height: 4.6
+top20 <- names(sort(table(v$programa), decreasing = TRUE))[1:20]
+v |>
+  filter(programa %in% top20) |>
+  mutate(programa = reorder(programa, razon_exp_norma, median)) |>
+  ggplot(aes(razon_exp_norma, programa)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey40") +
+  geom_boxplot(fill = "#dfe6f0", colour = "#2E4A7A", outlier.size = 0.8) +
+  scale_x_log10() +
+  labs(title = "Cada programa tiene su propio nivel de error",
+       x = "Mexp / Mn normativo (variante A, escala log)", y = NULL, caption = fuente) +
+  tema
+e2_razon <- eta2(log(v$razon_exp_norma), v$programa)
+e2_mom   <- eta2(v$log_mmax_exp, v$programa)
+rep <- v |> filter(n_replicas > 1) |> group_by(grupo_replica) |>
+  summarise(cv = sd(mmax_exp_knm) / mean(mmax_exp_knm))
+```
+
+**Patrón.** El programa de origen explica el `r round(100 * e2_razon)` % de la variación del logaritmo de la relación experimental/normativa y el `r round(100 * e2_mom)` % de la del logaritmo del momento. En la actividad de la sesión 3, además, el programa explicó el 95,8 % del primer componente principal de los predictores. A esto se suman las `r sum(v$flag_fila_repetida)` vigas idénticas incluso en su respuesta, todas dentro de un mismo programa. En cambio, entre réplicas genuinas de un mismo ensayo, el coeficiente de variación del momento es pequeño (mediana `r coma(100 * median(rep$cv[rep$cv > 0]), 1)` %), así que la mayor parte de la variabilidad no proviene del error de ensayo, sino de las diferencias entre programas.
+
+**Conclusión provisional: la apoya de forma indirecta.** Si se valida al azar, vigas casi idénticas de un mismo programa quedarían a la vez en entrenamiento y en prueba, que es la condición que produce fuga de información [@kapoor2023]. La comparación de ambos esquemas de validación, que es la prueba de H2, se hará en la Unidad II.
+
+## H3: la dispersión del error cambia entre programas
+
+```{r}
+#| label: fig-h3
+#| fig-cap: "Dispersión del logaritmo de la relación experimental/normativa (variante A) en los programas con al menos 5 vigas."
+#| fig-height: 3.6
+disp <- v |> group_by(programa) |> filter(n() >= 5) |>
+  summarise(n = n(), sd_log = sd(log(razon_exp_norma)))
+fk <- fligner.test(log(razon_exp_norma) ~ factor(programa), data = v)
+ggplot(disp, aes(n, sd_log)) +
+  geom_hline(yintercept = sd(log(v$razon_exp_norma)), linetype = "dashed", colour = "grey40") +
+  geom_point(colour = "#2E4A7A", size = 2, alpha = 0.8) +
+  scale_x_log10() +
+  labs(title = "Algunos programas son mucho más dispersos que otros",
+       x = "Número de vigas del programa (escala log)",
+       y = "Desviación estándar de log(Mexp/Mn)", caption = fuente) +
+  tema
+```
+
+**Patrón.** En los `r nrow(disp)` programas con al menos cinco vigas, la desviación estándar del logaritmo de la relación va de `r coma(min(disp$sd_log), 3)` a `r coma(max(disp$sd_log), 3)` (@fig-h3). La prueba de Fligner-Killeen, robusta ante la falta de normalidad [@fligner1976], rechaza que la dispersión sea igual en todos los programas (χ² = `r coma(fk$statistic, 1)`, gl = `r fk$parameter`, p < 0,001).
+
+**Conclusión provisional: no concluyente.** El resultado respalda la premisa de H3: las vigas de distintos programas no son estadísticamente intercambiables, que es la condición que exige la predicción conformal. Pero la cobertura de los límites inferiores solo puede medirse con el modelo entrenado, en la Unidad II.
+
+# Hallazgos y decisiones para la Unidad II
+
+**Variable respuesta.** La respuesta principal será el logaritmo de la relación momento experimental/normativo en la variante A (`razon_exp_norma`), coherente con la hipótesis H1 tal como se registró; la variante B (`razon_exp_norma_as`) se analizará como sensibilidad. El logaritmo del momento experimental (`log_mmax_exp`) servirá de comparación con la literatura.
+
+**Variables que pasan al modelado.** La pérdida de masa y el método de corrosión; las variables geométricas y de refuerzo con sus derivadas (*d*, *a/d*, *ρc*, *ωc*); los materiales (`fc_cil_mpa`, fluencia y resistencia última); las variables del proceso de corrosión, y las marcas de procedencia como posibles covariables de calidad. El programa (`programa_id`) no es predictor: define los grupos de validación.
+
+**Riesgos y cómo se abordarán:**
+
+- **Fuga de información.** El efecto de programa y las filas repetidas: validación agrupada por programa. Las variables derivadas de la respuesta ya fueron excluidas (D21), y la imputación, el escalamiento y la selección se harán dentro de la validación (D23, D24).
+- **Multicolinealidad.** La longitud total y la luz de ensayo tienen r = 0,99, y la fluencia y la resistencia última, r = 0,86: se revisarán con el factor de inflación de la varianza en los modelos lineales.
+- **Desbalance.** Solo 5 vigas con corrosión natural y 25 con más del 30 % de pérdida de masa: las conclusiones se limitarán al rango bien representado y se advertirá cuando una viga quede fuera de él.
+- **Calidad de la variable central.** Las 104 vigas con pérdida de masa teórica se evaluarán con y sin ellas.
+- **Heterocedasticidad.** La dispersión crece con la corrosión y cambia entre programas: se usarán límites de predicción que se adapten a ella.
+- **Variable sin variación.** La longitud de empalme vale cero en todas las vigas y se excluirá.
+
+Todas las transformaciones documentadas aquí que se ajustan con los datos se reajustarán dentro de la validación cruzada.
+
+# Declaración de uso de inteligencia artificial generativa
+
+En este producto se usó Claude (Anthropic), un asistente de IA generativa, para buscar y verificar literatura y las referencias de los programas experimentales, escribir y depurar el código en R, proponer la estructura del reporte y redactar borradores. Todas las cifras se calcularon por código sobre los datos, las referencias se verificaron en sus fuentes, y las decisiones metodológicas y la revisión final son responsabilidad del autor.
+
+# Referencias {.unnumbered}
+
+::: {#refs}
+:::
+
+# Anexo A. Registro de decisiones {.unnumbered}
+
+```{r}
+#| label: tbl-registro
+#| tbl-cap: "Registro de decisiones de limpieza e ingeniería de variables."
+kable(reg, col.names = c("Id", "Etapa", "Decisión", "Justificación",
+                         "Alternativa descartada", "Efecto"))
+```
+
+# Anexo B. Programas experimentales {.unnumbered}
+
+```{r}
+#| label: tbl-programas
+#| tbl-cap: "Programas experimentales de la base y estado de verificación de su referencia."
+prog |>
+  left_join(count(v, programa, name = "vigas"), by = "programa") |>
+  transmute(Id = programa_id, Programa = programa, Vigas = coalesce(vigas, 0L),
+            Revista = revista, DOI = doi, Estado = estado_verificacion) |>
+  kable()
+```
+
+# Anexo C. Diccionario de datos {.unnumbered}
+
+El diccionario completo, con valores válidos y observados, faltantes, fuente y transformación de cada variable, está en `docs/diccionario_datos.xlsx`. Sigue las recomendaciones de @broman2018: una fila por variable, unidades explícitas y procedencia documentada.
+
+```{r}
+#| label: tbl-diccionario
+#| tbl-cap: "Resumen del diccionario de datos del dataset curado."
+dic |> transmute(Variable = variable, Descripción = descripcion, Unidad = unidad_escala,
+                 Faltantes = n_faltantes, Transformación = transformacion) |>
+  kable()
+```

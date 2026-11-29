@@ -1,0 +1,5 @@
+Modelo,AUC,No detectados,Falsas alarmas,Detectados,Sensibilidad,Especificidad
+Elastic Net,0.889,16,12,58,0.784,0.881
+Random Forest,0.93,19,7,55,0.743,0.931
+Red sin freno,0.891,17,10,57,0.77,0.901
+Red con freno,0.882,19,12,55,0.743,0.881

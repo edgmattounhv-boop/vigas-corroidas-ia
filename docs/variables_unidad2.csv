@@ -1,0 +1,63 @@
+variable,rol,motivo
+id,Identificador (EXCLUIR en Colab),Número de registro de la base original; no es predictor
+norma_sobrestima,Respuesta,Si = Mexp / Mn(variante B) < 1; No = en caso contrario
+cross_section,Predictor,Conocida antes del ensayo
+test_type_and_configuration,Predictor,Conocida antes del ensayo
+sustained_loading_ultimate,Predictor,Conocida antes del ensayo
+width_mm,Predictor,Conocida antes del ensayo
+depth_mm,Predictor,Conocida antes del ensayo
+length_mm,Predictor,Conocida antes del ensayo
+test_length_mm,Predictor,Conocida antes del ensayo
+shear_span_x_mm,Predictor,Conocida antes del ensayo
+side_cover_to_ctr_of_tension_bar_mm,Predictor,Conocida antes del ensayo
+bottom_cover_to_ctr_of_tension_bar_mm,Predictor,Conocida antes del ensayo
+top_cover_to_ctr_of_compression_bar_mm,Predictor,Conocida antes del ensayo
+reinforcement_design,Predictor,Conocida antes del ensayo
+tensile_bars,Predictor,Conocida antes del ensayo
+diameter_tensile_bars_db_t_mm,Predictor,Conocida antes del ensayo
+tension_reinforcement_ratio_pten,Predictor,Conocida antes del ensayo
+compression_bars,Predictor,Conocida antes del ensayo
+diameter_comp_bars_db_c_mm,Predictor,Conocida antes del ensayo
+comp_reinforcement_ratio_pcom,Predictor,Conocida antes del ensayo
+longitudinal_bar_type,Predictor,Conocida antes del ensayo
+tension_bar_end_anchorage,Predictor,Conocida antes del ensayo
+lsplice_mm,Predictor,Conocida antes del ensayo
+stirrup_legs,Predictor,Conocida antes del ensayo
+stirrup_bar_type,Predictor,Conocida antes del ensayo
+stirrup_spacing_s_mm,Predictor,Conocida antes del ensayo
+stirrup_diameter_ds_mm,Predictor,Conocida antes del ensayo
+stirrup_volumetric_ratio_rhos,Predictor,Conocida antes del ensayo
+cement_type,Predictor,Conocida antes del ensayo
+w_c_ratio,Predictor,Conocida antes del ensayo
+comp_test_method,Predictor,Conocida antes del ensayo
+fc_cil_mpa,Predictor,Conocida antes del ensayo
+fy_longitudinal_bars_tensile_mpa,Predictor,Conocida antes del ensayo
+fy0_mpa,Predictor,Conocida antes del ensayo
+fsu_long_bars_mpa,Predictor,Conocida antes del ensayo
+corrosion_method,Predictor,Conocida antes del ensayo
+cathode_type,Predictor,Conocida antes del ensayo
+corrosion_zone_length_lc_mm,Predictor,Conocida antes del ensayo
+corrosion_current_density_icorr_mua_cm2,Predictor,Conocida antes del ensayo
+duration_days,Predictor,Conocida antes del ensayo
+solution_concetration_nacl,Predictor,Conocida antes del ensayo
+immersion_depth_mm,Predictor,Conocida antes del ensayo
+wet_dry_cyclic_ratio_days,Predictor,Conocida antes del ensayo
+mass_loss_tensile_bars_etam,Predictor,Conocida antes del ensayo
+d_mm,Predictor,Conocida antes del ensayo
+as0_mm2,Predictor,Conocida antes del ensayo
+asc_mm2,Predictor,Conocida antes del ensayo
+asp_mm2,Predictor,Conocida antes del ensayo
+a_d,Predictor,Conocida antes del ensayo
+rho_c,Predictor,Conocida antes del ensayo
+omega_c,Predictor,Conocida antes del ensayo
+mn_verificacion_knm,Predictor,Conocida antes del ensayo
+mn_norma_knm,Predictor,Conocida antes del ensayo
+mn_norma_as_knm,Predictor,Conocida antes del ensayo
+maci_knm,Predictor,Conocida antes del ensayo
+"programa_id, programa, doi_programa, author_specimen_id, grupo_replica",Excluida del archivo,Identificadores: no describen la viga y permitirían reconocer el programa
+"mmax_exp_knm, log_mmax_exp",Excluida del archivo,Es el resultado del ensayo: con él la respuesta se calcula directamente
+"razon_exp_norma, razon_exp_norma_as, razon_exp_aci",Excluida del archivo,Contienen la respuesta (fuga de información)
+flag_atipico,Excluida del archivo,Se calculó con la regla de Tukey sobre log(Mexp/Mn): fuga encubierta
+f_c_mpa,Excluida del archivo,Redundante con fc_cil_mpa (misma resistencia antes de convertir cubo a cilindro)
+flag_eta_faraday y las otras 7 marcas de procedencia,Excluida del archivo,"Describen cómo se reportó el dato, no la viga; se reservan para análisis de sensibilidad"
+"n_replicas, flag_fila_repetida",Excluida del archivo,"Describen la estructura de la base, no la viga"

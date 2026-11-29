@@ -1,0 +1,62 @@
+variable,nombre_original,grupo,rol,tipo,unidad,origen,descripcion
+no,No.,Identificación,Identificador,entero,—,Asignado por los autores,Número correlativo del registro
+author_specimen_id,"Author, Specimen ID",Identificación,Identificador,texto,—,Reportado,Programa experimental de origen y código del espécimen
+programa,(derivada),Identificación,Agrupación para validación,texto,—,Derivada (D05),Texto anterior a la primera coma de author_specimen_id; 54 programas
+comments,Comments,Identificación,Documentación,texto,—,Reportado,Comentarios del espécimen
+cross_section,Cross-section,Geometría,Predictor,categórica,S/R,Reportado,Sección cuadrada (S) o rectangular (R)
+test_type_and_configuration,Test Type and Configuration,Ensayo,Filtro,categórica,—,Reportado,"Apoyo y carga: SS/CONT, FPB/TPB, MONO, SUST, PREC; variantes de escritura con guion"
+sustained_loading_ultimate,Sustained Loading (% Ultimate),Ensayo,Predictor,numérica,% carga última,Reportado; asumido 30 % en vigas naturales sin dato,Carga sostenida durante la corrosión
+width_mm,Width (mm),Geometría,Predictor,numérica,mm,Reportado,Ancho b de la sección
+depth_mm,Depth (mm),Geometría,Predictor,numérica,mm,Reportado,Altura total h de la sección
+length_mm,Length (mm),Geometría,Predictor,numérica,mm,Reportado,Longitud total de la viga
+test_length_mm,Test Length (mm),Geometría,Predictor,numérica,mm,Reportado,Luz entre apoyos
+side_cover_to_ctr_of_tension_bar_mm,Side Cover to Ctr of Tension Bar (mm),Geometría,Predictor,numérica,mm,Reportado,Recubrimiento lateral al centro de la barra de tracción
+bottom_cover_to_ctr_of_tension_bar_mm,Bottom Cover to Ctr of Tension Bar (mm),Geometría,Predictor,numérica,mm,Reportado,Recubrimiento inferior al centro de la barra de tracción (permite calcular d = h − este valor)
+top_cover_to_ctr_of_compression_bar_mm,Top Cover to Ctr of Compression Bar (mm),Geometría,Predictor,numérica,mm,Reportado,Recubrimiento superior al centro de la barra de compresión
+shear_span_x_mm,"Shear Span, x (mm)",Geometría,Predictor,numérica,mm,Reportado,Luz de corte a
+reinforcement_design,Reinforcement Design,Refuerzo,Predictor,categórica,—,Reportado,"Disposición del refuerzo longitudinal: ST, T_C, UT_C, T_M_C"
+tensile_bars,# Tensile Bars,Refuerzo,Predictor,entero,barras,Reportado,Número de barras de tracción
+diameter_tensile_bars_db_t_mm,"Diameter Tensile Bars, db,t (mm)",Refuerzo,Predictor,numérica,mm,Reportado,Diámetro de las barras de tracción
+tension_reinforcement_ratio_pten,"Tension Reinforcement Ratio, pten (%)",Refuerzo,Predictor,numérica,%,Calculado por los autores,Cuantía de tracción referida a b·h (verificado: As/(b·h))
+compression_bars,# Compression Bars,Refuerzo,Predictor,entero,barras,Reportado,Número de barras de compresión
+diameter_comp_bars_db_c_mm,"Diameter Comp Bars, db,c (mm)",Refuerzo,Predictor,numérica,mm,Reportado,Diámetro de las barras de compresión
+longitudinal_bar_type,Longitudinal Bar Type,Refuerzo,Predictor,categórica,D/P,Reportado; asumido corrugada si no se indica,Barra corrugada (D) o lisa (P)
+tension_bar_end_anchorage,Tension Bar End Anchorage,Refuerzo,Predictor,categórica,—,Interpretado de planos,"Anclaje: recto (S), gancho 90° o 180°"
+lsplice_mm,Lsplice (mm),Refuerzo,Predictor,numérica,mm,Reportado,Longitud de empalme; 0 = sin empalme
+fy_longitudinal_bars_tensile_mpa,"fy Longitudinal Bars (Tensile), (MPa)",Materiales,Predictor,numérica,MPa,Estimado por los autores (modelo empírico según ηm),Fluencia del acero de tracción corroído
+fsu_long_bars_mpa,"fsu Long Bars, (MPa)",Materiales,Predictor,numérica,MPa,Estimado por los autores (modelo empírico según ηm),Resistencia última del acero de tracción corroído
+comp_reinforcement_ratio_pcom,"Comp Reinforcement Ratio, pcom (%)",Refuerzo,Predictor,numérica,%,Calculado por los autores,Cuantía de compresión
+stirrup_legs,# Stirrup Legs,Refuerzo,Predictor,entero,ramas,Reportado,Número de ramas del estribo
+stirrup_bar_type,Stirrup Bar Type,Refuerzo,Predictor,categórica,D/P/W,Reportado; asumido liso si no se indica,Tipo de barra del estribo
+stirrup_spacing_s_mm,"Stirrup Spacing, s (mm)",Refuerzo,Predictor,numérica,mm,Reportado,Separación de estribos en la zona de flexión
+stirrup_diameter_ds_mm,"Stirrup Diameter, ds (mm)",Refuerzo,Predictor,numérica,mm,Reportado,Diámetro del estribo
+fy_s_stirrup_bars,"fy,s Stirrup Bars",Materiales,Predictor,numérica,MPa,Reportado o estimado si hay pérdida de masa del estribo,Fluencia del estribo
+stirrup_volumetric_ratio_rhos,"Stirrup Volumetric Ratio, ρs",Refuerzo,Predictor,numérica,adimensional,Calculado por los autores,Cuantía volumétrica de estribos
+cement_type,Cement Type,Materiales,Predictor,categórica,—,Reportado; asumido OPC si no se indica,Tipo de cemento
+w_c_ratio,W/C Ratio,Materiales,Predictor,numérica,adimensional,Reportado o estimado con Bolomey a partir de f'c (no se distingue por fila),Relación agua/cemento
+max_aggregate_size_mm,Max Aggregate Size (mm),Materiales,Predictor,numérica,mm,Reportado,Tamaño máximo del agregado
+comp_test_method,Comp. Test Method,Materiales,Control de calidad,categórica,—,Reportado; asumido cilindro si no se indica,Cilindro o cubo (variantes Cube/Cubic); requiere conversión a cilindro
+f_c_mpa,f'c (MPa),Materiales,Predictor,numérica,MPa,Reportado,Resistencia a compresión del concreto (en cubo en 350 vigas)
+corrosion_method,Corrosion Method,Corrosión,Predictor / estratificación,categórica,C/IC/EI/N,Reportado,"Control, corriente impresa, ambiental o natural"
+cathode_type,Cathode Type,Corrosión,Predictor,categórica,—,Reportado,Tipo de cátodo en corrosión acelerada
+corrosion_zone_length_lc_mm,"Corrosion Zone Length, Lc (mm)",Corrosión,Predictor,numérica,mm,Reportado; asumida longitud total en EI y N,Longitud de la zona corroída
+corrosion_current_density_icorr_mua_cm2,"Corrosion Current Density, Icorr (μA/cm2)",Corrosión,Predictor,numérica,μA/cm²,Reportado o estimado (Faraday; Yu et al. 2015 en EI y N),Densidad de corriente de corrosión
+duration_days,"Duration, (days)",Corrosión,Predictor,numérica,días,Reportado; edad del elemento en vigas naturales,Duración de la exposición
+solution_concetration_nacl,Solution Concetration (% NaCl),Corrosión,Predictor,numérica,% NaCl,"Reportado o asumido 3,5 %",Concentración de la solución salina
+immersion_depth_mm,Immersion Depth (mm),Corrosión,Predictor,numérica,mm,Reportado o asumido según el montaje,Profundidad de inmersión
+wet_dry_cyclic_ratio_days,Wet/Dry Cyclic Ratio (days),Corrosión,Predictor,texto,días,Reportado; N/A = saturación constante o control,Ciclos de humedecimiento y secado; se guarda como texto por los valores N/A
+mass_loss_tensile_bars_etam,"Mass Loss (Tensile bars), ηm (%)",Corrosión,Predictor principal,numérica,%,Reportado o convertido desde pérdida de sección,Pérdida de masa promedio del acero de tracción
+average_sample_length_mm,"Average Sample Length, (mm)",Corrosión,Documentación,numérica,mm,Reportado o asumida la barra completa,Longitud de barra extraída para medir la pérdida
+corrosion_penetration_depth_xaver_mm,"Corrosion Penetration Depth, Xaver (mm)",Corrosión,Redundante,numérica,mm,Calculado por los autores (Torres-Acosta et al. 2004) a partir de ηm,"Profundidad de penetración; r = 0,96 con ηm"
+py_kn,Py (kN),Respuesta,Respuesta secundaria,numérica,kN,Reportado,Carga de fluencia
+pmax_kn,Pmax (kN),Respuesta,Respuesta secundaria,numérica,kN,Reportado,Carga máxima
+mmax_exp_knm,"Mmax,exp (kNm)",Respuesta,Variable objetivo,numérica,kN·m,Reportado,Momento máximo experimental
+residual_capacity_r,"Residual Capacity, R (%)",Respuesta,Respuesta secundaria,numérica,%,Calculado por los autores,Capacidad residual respecto del control
+maci_knm,MACI (kNm),Referencia normativa,Referencia,numérica,kN·m,"Calculado por los autores (ACI 318-19, sin corrosión)",Momento teórico sin corrosión
+mmax_exp_maci,"Mmax,exp/ MACI (%)",Respuesta,Respuesta derivada,numérica,%,Calculado por los autores,Relación entre momento experimental y teórico
+deltay_mm,Δy (mm),Respuesta,Respuesta secundaria,numérica,mm,Reportado,Desplazamiento de fluencia
+deltault_mm,Δult (mm),Respuesta,Respuesta secundaria,numérica,mm,Reportado,Desplazamiento último
+elastic_stiffness_k_kn_mm,"Elastic Stiffness, k (kN/mm)",Respuesta,Respuesta secundaria,numérica,kN/mm,Calculado por los autores (Py/Δy),Rigidez elástica
+displacement_ductility_mudelta,"Displacement Ductility, μΔ",Respuesta,Respuesta secundaria,texto,adimensional,Calculado por los autores (Δult/Δy),Ductilidad; se lee como texto por valores no numéricos
+failure_mode,Failure Mode,Ensayo,Filtro,categórica,—,Reportado,Modo de falla; 9 variantes de escritura
+extra_notes,Extra Notes,Identificación,Procedencia,texto,—,Notas de los autores,Supuestos y estimaciones en texto libre (base de la acción FAIR)
