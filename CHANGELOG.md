@@ -2,6 +2,32 @@
 
 Todos los cambios relevantes del proyecto se anotan aquí, del más reciente al más antiguo.
 
+## [4.0.0] — 2026-12-09 · Artículo final (etiqueta v4.0.0)
+
+### Agregado
+- `notebooks/S1112_analisis_exploratorios_articulo_final.ipynb`: prueba de variables sustitutas, auditoría de cobertura por subgrupos, calibración conformal por banda y triaje conformal, con sus salidas.
+- `resultados/articulo/`: tablas de variables sustitutas, cobertura por banda y por método, triaje conformal, auditoría del clasificador y descriptiva de la base; `figures/articulo/fig_equidad_cobertura_por_banda.png`.
+- `docs/Articulo_final_Matto_et_al.docx` y `.pdf`: artículo final con la sección de ética, regulación y equidad, y la ficha de equidad.
+- `docs/referencias_verificadas.json`: 85 referencias (10 nuevas: equidad, predicción conformal y marco legal peruano).
+
+### Cambiado
+- `CITATION.cff` y `.zenodo.json`: versión 4.0.0, nombres con tildes (Pérez Muñoz, Málaga Yllpa).
+- `docs/registro_decisiones.csv`: decisiones D33 a D35. `docs/hipotesis_registradas.md`: agregado con los análisis exploratorios.
+- `README.md`: estado, autores y pasos de la versión 4.0.0.
+
+## [3.0.0-avance] — 2026-12-05 · Avance del artículo (etiqueta v3.0.0-avance)
+
+### Agregado
+- `notebooks/S910_H1_H2_H3_avance_articulo.ipynb`: revisión de fy0, H1 (factor de corrección por programa), H2 en regresión y H3 (límites inferiores conformales), con sus salidas.
+- `resultados/articulo/`: siete tablas; `figures/articulo/`: dos figuras.
+- `LICENSE`, `CITATION.cff`, `.zenodo.json` y `requirements.txt` para publicar el repositorio y obtener el DOI.
+- `docs/referencias_verificadas.json`: 75 referencias con DOI comprobado en Crossref.
+
+### Cambiado
+- fy0 corregida en 8 vigas de corrosión ambiental (D30); la variante B del momento cambia en esas vigas.
+- `docs/registro_decisiones.csv`: decisiones D30 a D32. `docs/hipotesis_registradas.md`: agregado fechado con el resultado de H1, H2 y H3.
+- `README.md`: autores, estado, licencia y pasos del avance.
+
 ## [2.0.0] — 2026-11-28 · Unidad II: comparación de modelos y red neuronal (etiqueta v2.0-unidad2)
 
 ### Agregado

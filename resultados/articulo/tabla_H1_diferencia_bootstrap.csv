@@ -1,0 +1,7 @@
+variante,factor_variable,dif_RMSElog(variable-unico),IC95_inf,IC95_sup
+rB,lineal,-0.0003,-0.0131,0.0088
+rB,bilineal,0.0051,-0.0126,0.0243
+rA,lineal,-0.0139,-0.0275,0.003
+rA,bilineal,-0.0073,-0.0193,0.0081
+rBc,lineal,0.0001,-0.0127,0.01
+rBc,bilineal,0.0037,-0.0151,0.027

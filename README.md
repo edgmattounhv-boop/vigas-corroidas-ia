@@ -3,8 +3,9 @@
 **Título provisional:** Evaluación de la capacidad residual a flexión de vigas de concreto armado corroídas con aprendizaje automático: límites inferiores confiables y validación por programa experimental para la toma de decisiones en campo.
 
 **Curso:** Ciencia de datos e IA aplicada · Escuela de Posgrado, Universidad Peruana Unión
-**Autor:** Edgar Grimaldo Matto Pablo
-**Estado:** Unidad II (versión v2.0-unidad2): comparación de modelos y red neuronal
+**Autores:** Edgar Grimaldo Matto Pablo (autor principal), Heinz Felipa Alejos, Greysi Pérez Muñoz, Yaser Málaga Yllpa y Jeferson Carranza
+**Estado:** artículo final (versión v4.0.0): H1, H2 y H3, análisis exploratorios de equidad y triaje conformal, y el artículo en `docs/Articulo_final_Matto_et_al.docx` y `.pdf`
+**Licencia:** código MIT; datos CC BY 4.0 (ver `LICENSE`). **Cómo citar:** ver `CITATION.cff` (el DOI de Zenodo se agrega al publicar la versión).
 
 ## De qué trata el proyecto
 
@@ -48,6 +49,21 @@ Los scripts `01` a `03` corresponden a las exploraciones de las sesiones 1 y 3.
 
 Todas las rutas son relativas a la carpeta del proyecto, por lo que funciona en cualquier computadora sin cambiar nada.
 
+### Avance del artículo (H1, H2 y H3)
+
+1. Instala las librerías de Python: `pip install -r requirements.txt`.
+2. Abre `notebooks/S910_H1_H2_H3_avance_articulo.ipynb` y cambia la variable `P` a la carpeta del repositorio. El cuaderno corrige fy0 en 8 vigas (decisión D30), prueba H1 dejando fuera un programa a la vez, y H2 y H3 con validación aleatoria y por programa (10 repeticiones; la celda de H3 tarda unos 16 minutos).
+3. Las tablas quedan en `resultados/articulo/` y las figuras en `figures/articulo/`. El resultado de cada hipótesis está registrado con fecha en `docs/hipotesis_registradas.md`.
+
+### Artículo final: análisis exploratorios (v4.0.0)
+
+1. Ejecuta primero `notebooks/S910_H1_H2_H3_avance_articulo.ipynb`, que deja en `.cache/` las vigas con fy0 corregida y la matriz de predictores.
+2. Abre `notebooks/S1112_analisis_exploratorios_articulo_final.ipynb`. Contiene tres análisis exploratorios, no registrados de antemano, adaptados de los laboratorios 4 y de predicción conformal del curso:
+   - la prueba de variables sustitutas (¿se reconoce el laboratorio a partir de la viga?);
+   - la auditoría de cobertura del límite inferior por banda de pérdida de masa y método de corrosión, con un umbral por banda y su costo;
+   - el triaje conformal («sobrestima», «no sobrestima», «no estoy seguro»). La celda principal tarda unos 12 minutos.
+3. Las tablas quedan en `resultados/articulo/` y la figura en `figures/articulo/fig_equidad_cobertura_por_banda.png`.
+
 ## Estructura
 
 ```
@@ -58,6 +74,9 @@ vigas-corroidas-ia/
 ├── referencias.bib               referencias en formato BibTeX
 ├── README.md                     este archivo
 ├── CHANGELOG.md                  registro de cambios
+├── LICENSE                       MIT (código) y nota de CC BY 4.0 (datos)
+├── CITATION.cff / .zenodo.json   cómo citar y metadatos para el DOI de Zenodo
+├── requirements.txt              versiones de Python del cuaderno S910
 ├── R/
 │   ├── funciones.R               funciones compartidas (momento normativo, etc.)
 │   ├── 01_exploracion_inicial.R  exploración inicial (sesión 1)

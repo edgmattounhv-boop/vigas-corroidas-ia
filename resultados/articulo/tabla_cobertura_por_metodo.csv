@@ -1,0 +1,5 @@
+modelo,tipo,C,EI,IC,N
+Factor_unico,marginal,1.0,1.0,0.839,1.0
+Factor_unico,por_banda,0.917,1.0,0.84,1.0
+RandomForest,marginal,0.981,0.993,0.866,1.0
+RandomForest,por_banda,0.909,0.997,0.857,1.0

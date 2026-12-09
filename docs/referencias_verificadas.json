@@ -1,0 +1,512 @@
+[
+ {
+  "n": 1,
+  "tema": "Corrosión y su costo",
+  "ref": "Hou, B., Li, X., Ma, X., Du, C., Zhang, D., Zheng, M., Xu, W., Lu, D., & Ma, F. (2017). The cost of corrosion in China. npj Materials Degradation, 1(1), 4. https://doi.org/10.1038/s41529-017-0005-2.",
+  "doi": "10.1038/s41529-017-0005-2"
+ },
+ {
+  "n": 2,
+  "tema": "Corrosión y su costo",
+  "ref": "Angst, U. M. (2018). Challenges and opportunities in corrosion of steel in concrete. Materials and Structures, 51(1), 4. https://doi.org/10.1617/s11527-017-1131-6.",
+  "doi": "10.1617/s11527-017-1131-6"
+ },
+ {
+  "n": 3,
+  "tema": "Normas de diseño y evaluación",
+  "ref": "ACI Committee 318. (2019). Building code requirements for structural concrete (ACI 318-19) and commentary (ACI 318R-19). American Concrete Institute.",
+  "doi": null
+ },
+ {
+  "n": 4,
+  "tema": "Normas de diseño y evaluación",
+  "ref": "Ministerio de Vivienda, Construcción y Saneamiento. (2009). Norma Técnica E.060 Concreto Armado. Reglamento Nacional de Edificaciones. Lima, Perú.",
+  "doi": null
+ },
+ {
+  "n": 5,
+  "tema": "Normas de diseño y evaluación",
+  "ref": "European Committee for Standardization. (2004). EN 1992-1-1:2004. Eurocode 2: Design of concrete structures. Part 1-1: General rules and rules for buildings. CEN.",
+  "doi": null
+ },
+ {
+  "n": 6,
+  "tema": "Normas de diseño y evaluación",
+  "ref": "Fédération internationale du béton (fib). (2013). fib Model Code for Concrete Structures 2010. Ernst & Sohn. https://doi.org/10.1002/9783433604090.",
+  "doi": "10.1002/9783433604090"
+ },
+ {
+  "n": 7,
+  "tema": "Efecto de la corrosión en el acero",
+  "ref": "Almusallam, A. A. (2001). Effect of degree of corrosion on the properties of reinforcing steel bars. Construction and Building Materials, 15(8), 361–368. https://doi.org/10.1016/S0950-0618(01)00009-5.",
+  "doi": "10.1016/S0950-0618(01)00009-5"
+ },
+ {
+  "n": 8,
+  "tema": "Efecto de la corrosión en el acero",
+  "ref": "Du, Y. G., Clark, L. A., & Chan, A. H. C. (2005). Residual capacity of corroded reinforcing bars. Magazine of Concrete Research, 57(3), 135–147. https://doi.org/10.1680/macr.2005.57.3.135.",
+  "doi": "10.1680/macr.2005.57.3.135"
+ },
+ {
+  "n": 9,
+  "tema": "Efecto de la corrosión en el acero",
+  "ref": "Du, Y. G., Clark, L. A., & Chan, A. H. C. (2005). Effect of corrosion on ductility of reinforcing bars. Magazine of Concrete Research, 57(7), 407–419. https://doi.org/10.1680/macr.2005.57.7.407.",
+  "doi": "10.1680/macr.2005.57.7.407"
+ },
+ {
+  "n": 10,
+  "tema": "Efecto de la corrosión en el acero",
+  "ref": "Cairns, J., Plizzari, G. A., Du, Y., Law, D. W., & Franzoni, C. (2005). Mechanical Properties of Corrosion-Damaged Reinforcement. ACI Materials Journal, 102(4), 256–264. https://doi.org/10.14359/14619.",
+  "doi": "10.14359/14619"
+ },
+ {
+  "n": 11,
+  "tema": "Efecto de la corrosión en el acero",
+  "ref": "Apostolopoulos, C. A., & Papadakis, V. G. (2008). Consequences of steel corrosion on the ductility properties of reinforcement bar. Construction and Building Materials, 22(12), 2316–2324. https://doi.org/10.1016/j.conbuildmat.2007.10.006.",
+  "doi": "10.1016/j.conbuildmat.2007.10.006"
+ },
+ {
+  "n": 12,
+  "tema": "Efecto de la corrosión en el acero",
+  "ref": "Zhu, W., & François, R. (2014). Experimental investigation of the relationships between residual cross-section shapes and the ductility of corroded bars. Construction and Building Materials, 69, 335–345. https://doi.org/10.1016/j.conbuildmat.2014.07.059.",
+  "doi": "10.1016/j.conbuildmat.2014.07.059"
+ },
+ {
+  "n": 13,
+  "tema": "Efecto de la corrosión en el acero",
+  "ref": "Imperatore, S., Rinaldi, Z., & Drago, C. (2017). Degradation relationships for the mechanical properties of corroded steel rebars. Construction and Building Materials, 148, 219–230. https://doi.org/10.1016/j.conbuildmat.2017.04.209.",
+  "doi": "10.1016/j.conbuildmat.2017.04.209"
+ },
+ {
+  "n": 14,
+  "tema": "Efecto de la corrosión en el acero",
+  "ref": "Fernandez, I., Bairán, J. M., & Marí, A. R. (2015). Corrosion effects on the mechanical properties of reinforcing steel bars. Fatigue and σ–ε behavior. Construction and Building Materials, 101, 772–783. https://doi.org/10.1016/j.conbuildmat.2015.10.139.",
+  "doi": "10.1016/j.conbuildmat.2015.10.139"
+ },
+ {
+  "n": 15,
+  "tema": "Efecto de la corrosión en el acero",
+  "ref": "Finozzi, I., Saetta, A., & Budelmann, H. (2018). Structural response of reinforcing bars affected by pitting corrosion: experimental evaluation. Construction and Building Materials, 192, 478–488. https://doi.org/10.1016/j.conbuildmat.2018.10.088.",
+  "doi": "10.1016/j.conbuildmat.2018.10.088"
+ },
+ {
+  "n": 16,
+  "tema": "Efecto de la corrosión en el acero",
+  "ref": "Sun, X., Kong, H., Wang, H., & Zhang, Z. (2018). Evaluation of corrosion characteristics and corrosion effects on the mechanical properties of reinforcing steel bars based on three-dimensional scanning. Corrosion Science, 142, 284–294. https://doi.org/10.1016/j.corsci.2018.07.030.",
+  "doi": "10.1016/j.corsci.2018.07.030"
+ },
+ {
+  "n": 17,
+  "tema": "Efecto de la corrosión en el acero",
+  "ref": "Stewart, M. G. (2009). Mechanical behaviour of pitting corrosion of flexural and shear reinforcement and its effect on structural reliability of corroding RC beams. Structural Safety, 31(1), 19–30. https://doi.org/10.1016/j.strusafe.2007.12.001.",
+  "doi": "10.1016/j.strusafe.2007.12.001"
+ },
+ {
+  "n": 18,
+  "tema": "Ensayos de vigas corroídas",
+  "ref": "Rodriguez, J., Ortega, L. M., & Casal, J. (1997). Load carrying capacity of concrete structures with corroded reinforcement. Construction and Building Materials, 11(4), 239–248. https://doi.org/10.1016/S0950-0618(97)00043-3.",
+  "doi": "10.1016/S0950-0618(97)00043-3"
+ },
+ {
+  "n": 19,
+  "tema": "Ensayos de vigas corroídas",
+  "ref": "Mangat, P. S., & Elgarf, M. S. (1999). Flexural Strength of Concrete Beams with Corroding Reinforcement. ACI Structural Journal, 96(1), 149–158. https://doi.org/10.14359/606.",
+  "doi": "10.14359/606"
+ },
+ {
+  "n": 20,
+  "tema": "Ensayos de vigas corroídas",
+  "ref": "Castel, A., François, R., & Arliguie, G. (2000). Mechanical behaviour of corroded reinforced concrete beams—Part 1: Experimental study of corroded beams. Materials and Structures, 33(9), 539–544. https://doi.org/10.1007/bf02480533.",
+  "doi": "10.1007/bf02480533"
+ },
+ {
+  "n": 21,
+  "tema": "Ensayos de vigas corroídas",
+  "ref": "El Maaddawy, T. A., & Soudki, K. A. (2003). Effectiveness of Impressed Current Technique to Simulate Corrosion of Steel Reinforcement in Concrete. Journal of Materials in Civil Engineering, 15(1), 41–47. https://doi.org/10.1061/(ASCE)0899-1561(2003)15:1(41).",
+  "doi": "10.1061/(ASCE)0899-1561(2003)15:1(41)"
+ },
+ {
+  "n": 22,
+  "tema": "Ensayos de vigas corroídas",
+  "ref": "El Maaddawy, T., Soudki, K., & Topper, T. (2005). Long-Term Performance of Corrosion-Damaged Reinforced Concrete Beams. ACI Structural Journal, 102(5), 649–656. https://doi.org/10.14359/14660.",
+  "doi": "10.14359/14660"
+ },
+ {
+  "n": 23,
+  "tema": "Ensayos de vigas corroídas",
+  "ref": "Yuan, Y., Ji, Y., & Shah, S. P. (2007). Comparison of Two Accelerated Corrosion Techniques for Concrete Structures. ACI Structural Journal, 104(3). https://doi.org/10.14359/18624.",
+  "doi": "10.14359/18624"
+ },
+ {
+  "n": 24,
+  "tema": "Ensayos de vigas corroídas",
+  "ref": "Azad, A. K., Ahmad, S., & Azher, S. A. (2007). Residual Strength of Corrosion-Damaged Reinforced Concrete Beams. ACI Materials Journal, 104(1). https://doi.org/10.14359/18493.",
+  "doi": "10.14359/18493"
+ },
+ {
+  "n": 25,
+  "tema": "Ensayos de vigas corroídas",
+  "ref": "Torres-Acosta, A. A., Navarro-Gutierrez, S., & Terán-Guillén, J. (2007). Residual flexure capacity of corroded reinforced concrete beams. Engineering Structures, 29(6), 1145–1152. https://doi.org/10.1016/j.engstruct.2006.07.018.",
+  "doi": "10.1016/j.engstruct.2006.07.018"
+ },
+ {
+  "n": 26,
+  "tema": "Ensayos de vigas corroídas",
+  "ref": "Dang, V. H., & François, R. (2013). Influence of long-term corrosion in chloride environment on mechanical behaviour of RC beam. Engineering Structures, 48, 558–568. https://doi.org/10.1016/j.engstruct.2012.09.021.",
+  "doi": "10.1016/j.engstruct.2012.09.021"
+ },
+ {
+  "n": 27,
+  "tema": "Ensayos de vigas corroídas",
+  "ref": "Zhu, W., & François, R. (2014). Corrosion of the reinforcement and its influence on the residual structural performance of a 26-year-old corroded RC beam. Construction and Building Materials, 51, 461–472. https://doi.org/10.1016/j.conbuildmat.2013.11.015.",
+  "doi": "10.1016/j.conbuildmat.2013.11.015"
+ },
+ {
+  "n": 28,
+  "tema": "Ensayos de vigas corroídas",
+  "ref": "Yalciner, H., Kumbasaroglu, A., El-Sayed, A. K., Pekrioglu Balkıs, A., Dogru, E., Turan, A. I., Karimi, A., Kohistani, R., Mermit, M. F., & Bicer, K. (2020). Flexural Strength of Corroded Reinforced Concrete Beams. ACI Structural Journal, 117(1), 29–41. https://doi.org/10.14359/51720195.",
+  "doi": "10.14359/51720195"
+ },
+ {
+  "n": 29,
+  "tema": "Modelos de capacidad residual y confiabilidad",
+  "ref": "Coronelli, D., & Gambarova, P. (2004). Structural Assessment of Corroded Reinforced Concrete Beams: Modeling Guidelines. Journal of Structural Engineering, 130(8), 1214–1224. https://doi.org/10.1061/(ASCE)0733-9445(2004)130:8(1214).",
+  "doi": "10.1061/(ASCE)0733-9445(2004)130:8(1214)"
+ },
+ {
+  "n": 30,
+  "tema": "Modelos de capacidad residual y confiabilidad",
+  "ref": "Kallias, A. N., & Rafiq, M. I. (2010). Finite element investigation of the structural response of corroded RC beams. Engineering Structures, 32(9), 2984–2994. https://doi.org/10.1016/j.engstruct.2010.05.017.",
+  "doi": "10.1016/j.engstruct.2010.05.017"
+ },
+ {
+  "n": 31,
+  "tema": "Modelos de capacidad residual y confiabilidad",
+  "ref": "Jnaid, F., & Aboutaha, R. S. (2016). Residual flexural strength of corroded reinforced concrete beams. Engineering Structures, 119, 198–216. https://doi.org/10.1016/j.engstruct.2016.04.018.",
+  "doi": "10.1016/j.engstruct.2016.04.018"
+ },
+ {
+  "n": 32,
+  "tema": "Modelos de capacidad residual y confiabilidad",
+  "ref": "Chen, H.-P. (2018). Residual Flexural Capacity and Performance Assessment of Corroded Reinforced Concrete Beams. Journal of Structural Engineering, 144(12), 04018213. https://doi.org/10.1061/(asce)st.1943-541x.0002144.",
+  "doi": "10.1061/(asce)st.1943-541x.0002144"
+ },
+ {
+  "n": 33,
+  "tema": "Modelos de capacidad residual y confiabilidad",
+  "ref": "Chen, H.-P., & Nepal, J. (2018). Modeling Residual Flexural Strength of Corroded Reinforced Concrete Beams. ACI Structural Journal, 115(6), 1625–1635. https://doi.org/10.14359/51702232.",
+  "doi": "10.14359/51702232"
+ },
+ {
+  "n": 34,
+  "tema": "Modelos de capacidad residual y confiabilidad",
+  "ref": "Soltani, M., Safiey, A., & Brennan, A. (2019). A State-of-the-Art Review of Bending and Shear Behaviors of Corrosion-Damaged Reinforced Concrete Beams. ACI Structural Journal, 116(3), 53–64. https://doi.org/10.14359/51714481.",
+  "doi": "10.14359/51714481"
+ },
+ {
+  "n": 35,
+  "tema": "Modelos de capacidad residual y confiabilidad",
+  "ref": "Allaix, D. L., Carbone, V. I., & Mancini, G. (2015). Modelling uncertainties for the loadbearing capacity of corroded simply supported RC beams. Structural Concrete, 16(3), 333–341. https://doi.org/10.1002/suco.201500016.",
+  "doi": "10.1002/suco.201500016"
+ },
+ {
+  "n": 36,
+  "tema": "Modelos de capacidad residual y confiabilidad",
+  "ref": "Val, D. V., & Melchers, R. E. (1997). Reliability of Deteriorating RC Slab Bridges. Journal of Structural Engineering, 123(12), 1638–1644. https://doi.org/10.1061/(ASCE)0733-9445(1997)123:12(1638).",
+  "doi": "10.1061/(ASCE)0733-9445(1997)123:12(1638)"
+ },
+ {
+  "n": 37,
+  "tema": "Modelos de capacidad residual y confiabilidad",
+  "ref": "Vu, K. A. T., & Stewart, M. G. (2000). Structural reliability of concrete bridges including improved chloride-induced corrosion models. Structural Safety, 22(4), 313–333. https://doi.org/10.1016/S0167-4730(00)00018-7.",
+  "doi": "10.1016/S0167-4730(00)00018-7"
+ },
+ {
+  "n": 38,
+  "tema": "Aprendizaje automático en ingeniería estructural y en vigas corroídas",
+  "ref": "Sun, H., Burton, H. V., & Huang, H. (2021). Machine learning applications for building structural design and performance assessment: State-of-the-art review. Journal of Building Engineering, 33, 101816. https://doi.org/10.1016/j.jobe.2020.101816.",
+  "doi": "10.1016/j.jobe.2020.101816"
+ },
+ {
+  "n": 39,
+  "tema": "Aprendizaje automático en ingeniería estructural y en vigas corroídas",
+  "ref": "Thai, H.-T. (2022). Machine learning for structural engineering: A state-of-the-art review. Structures, 38, 448–491. https://doi.org/10.1016/j.istruc.2022.02.003.",
+  "doi": "10.1016/j.istruc.2022.02.003"
+ },
+ {
+  "n": 40,
+  "tema": "Aprendizaje automático en ingeniería estructural y en vigas corroídas",
+  "ref": "Mangalathu, S., & Jeon, J.-S. (2018). Classification of failure mode and prediction of shear strength for reinforced concrete beam-column joints using machine learning techniques. Engineering Structures, 160, 85–94. https://doi.org/10.1016/j.engstruct.2018.01.008.",
+  "doi": "10.1016/j.engstruct.2018.01.008"
+ },
+ {
+  "n": 41,
+  "tema": "Aprendizaje automático en ingeniería estructural y en vigas corroídas",
+  "ref": "Mangalathu, S., Hwang, S.-H., & Jeon, J.-S. (2020). Failure mode and effects analysis of RC members based on machine-learning-based SHapley Additive exPlanations (SHAP) approach. Engineering Structures, 219, 110927. https://doi.org/10.1016/j.engstruct.2020.110927.",
+  "doi": "10.1016/j.engstruct.2020.110927"
+ },
+ {
+  "n": 42,
+  "tema": "Aprendizaje automático en ingeniería estructural y en vigas corroídas",
+  "ref": "Feng, D.-C., Liu, Z.-T., Wang, X.-D., Chen, Y., Chang, J.-Q., Wei, D.-F., & Jiang, Z.-M. (2020). Machine learning-based compressive strength prediction for concrete: An adaptive boosting approach. Construction and Building Materials, 230, 117000. https://doi.org/10.1016/j.conbuildmat.2019.117000.",
+  "doi": "10.1016/j.conbuildmat.2019.117000"
+ },
+ {
+  "n": 43,
+  "tema": "Aprendizaje automático en ingeniería estructural y en vigas corroídas",
+  "ref": "Matthews, B., Palermo, A., & Scott, A. (2023). Monotonic flexural testing of corroded reinforced concrete beams database (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.8062007.",
+  "doi": "10.5281/zenodo.8062007"
+ },
+ {
+  "n": 44,
+  "tema": "Aprendizaje automático en ingeniería estructural y en vigas corroídas",
+  "ref": "Matthews, B., Palermo, A., Logan, T., & Scott, A. (2024). Database and optimized machine learning prediction of the deteriorated response of corroded reinforced concrete beams. Developments in the Built Environment, 19, 100527. https://doi.org/10.1016/j.dibe.2024.100527.",
+  "doi": "10.1016/j.dibe.2024.100527"
+ },
+ {
+  "n": 45,
+  "tema": "Aprendizaje automático en ingeniería estructural y en vigas corroídas",
+  "ref": "Abushanab, A., Wakjira, T. G., & Alnahhal, W. (2023). Machine Learning-Based Flexural Capacity Prediction of Corroded RC Beams with an Efficient and User-Friendly Tool. Sustainability, 15(6), 4824. https://doi.org/10.3390/su15064824.",
+  "doi": "10.3390/su15064824"
+ },
+ {
+  "n": 46,
+  "tema": "Aprendizaje automático en ingeniería estructural y en vigas corroídas",
+  "ref": "Zhang, Y., Wang, Z., Xi, M., Zhao, Y., & Liu, J. (2025). Data-driven prediction of residual flexural capacity in corroded RC beams using PSO and GA-optimized CatBoost ensemble models. Engineering Research Express, 7(3), 035129. https://doi.org/10.1088/2631-8695/adfcb3.",
+  "doi": "10.1088/2631-8695/adfcb3"
+ },
+ {
+  "n": 47,
+  "tema": "Aprendizaje automático en ingeniería estructural y en vigas corroídas",
+  "ref": "Fu, B., Chen, S.-Z., Liu, X.-R., & Feng, D.-C. (2022). A probabilistic bond strength model for corroded reinforced concrete based on weighted averaging of non-fine-tuned machine learning models. Construction and Building Materials, 318, 125767. https://doi.org/10.1016/j.conbuildmat.2021.125767.",
+  "doi": "10.1016/j.conbuildmat.2021.125767"
+ },
+ {
+  "n": 48,
+  "tema": "Algoritmos e interpretabilidad",
+  "ref": "Breiman, L. (2001). Random Forests. Machine Learning, 45(1), 5–32. https://doi.org/10.1023/A:1010933404324.",
+  "doi": "10.1023/A:1010933404324"
+ },
+ {
+  "n": 49,
+  "tema": "Algoritmos e interpretabilidad",
+  "ref": "Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. The Annals of Statistics, 29(5), 1189–1232. https://doi.org/10.1214/aos/1013203451.",
+  "doi": "10.1214/aos/1013203451"
+ },
+ {
+  "n": 50,
+  "tema": "Algoritmos e interpretabilidad",
+  "ref": "Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 785–794). https://doi.org/10.1145/2939672.2939785.",
+  "doi": "10.1145/2939672.2939785"
+ },
+ {
+  "n": 51,
+  "tema": "Algoritmos e interpretabilidad",
+  "ref": "Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. In Advances in Neural Information Processing Systems 30 (pp. 3146–3154).",
+  "doi": null
+ },
+ {
+  "n": 52,
+  "tema": "Algoritmos e interpretabilidad",
+  "ref": "Zou, H., & Hastie, T. (2005). Regularization and Variable Selection Via the Elastic Net. Journal of the Royal Statistical Society Series B: Statistical Methodology, 67(2), 301–320. https://doi.org/10.1111/j.1467-9868.2005.00503.x.",
+  "doi": "10.1111/j.1467-9868.2005.00503.x"
+ },
+ {
+  "n": 53,
+  "tema": "Algoritmos e interpretabilidad",
+  "ref": "Grinsztajn, L., Oyallon, E., & Varoquaux, G. (2022). Why do tree-based models still outperform deep learning on typical tabular data? In Advances in Neural Information Processing Systems 35 (pp. 507–520).",
+  "doi": null
+ },
+ {
+  "n": 54,
+  "tema": "Algoritmos e interpretabilidad",
+  "ref": "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830.",
+  "doi": null
+ },
+ {
+  "n": 55,
+  "tema": "Algoritmos e interpretabilidad",
+  "ref": "Lundberg, S. M., Erion, G., Chen, H., DeGrave, A., Prutkin, J. M., Nair, B., Katz, R., Himmelfarb, J., Bansal, N., & Lee, S.-I. (2020). From local explanations to global understanding with explainable AI for trees. Nature Machine Intelligence, 2(1), 56–67. https://doi.org/10.1038/s42256-019-0138-9.",
+  "doi": "10.1038/s42256-019-0138-9"
+ },
+ {
+  "n": 56,
+  "tema": "Algoritmos e interpretabilidad",
+  "ref": "Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). \"Why should I trust you?\": Explaining the predictions of any classifier. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 1135–1144). https://doi.org/10.1145/2939672.2939778.",
+  "doi": "10.1145/2939672.2939778"
+ },
+ {
+  "n": 57,
+  "tema": "Algoritmos e interpretabilidad",
+  "ref": "Wachter, S., Mittelstadt, B., & Russell, C. (2017). Counterfactual Explanations Without Opening the Black Box: Automated Decisions and the GDPR. SSRN Electronic Journal. https://doi.org/10.2139/ssrn.3063289.",
+  "doi": "10.2139/ssrn.3063289"
+ },
+ {
+  "n": 58,
+  "tema": "Fuga de información y validación por grupos",
+  "ref": "Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining. ACM Transactions on Knowledge Discovery from Data, 6(4), 1–21. https://doi.org/10.1145/2382577.2382579.",
+  "doi": "10.1145/2382577.2382579"
+ },
+ {
+  "n": 59,
+  "tema": "Fuga de información y validación por grupos",
+  "ref": "Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. Patterns, 4(9), 100804. https://doi.org/10.1016/j.patter.2023.100804.",
+  "doi": "10.1016/j.patter.2023.100804"
+ },
+ {
+  "n": 60,
+  "tema": "Fuga de información y validación por grupos",
+  "ref": "Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J., Guillera‐Arroita, G., Hauenstein, S., Lahoz‐Monfort, J. J., Schröder, B., Thuiller, W., Warton, D. I., Wintle, B. A., Hartig, F., & Dormann, C. F. (2017). Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography, 40(8), 913–929. https://doi.org/10.1111/ecog.02881.",
+  "doi": "10.1111/ecog.02881"
+ },
+ {
+  "n": 61,
+  "tema": "Fuga de información y validación por grupos",
+  "ref": "Meyer, H., Reudenbach, C., Hengl, T., Katurji, M., & Nauss, T. (2018). Improving performance of spatio-temporal machine learning models using forward feature selection and target-oriented validation. Environmental Modelling & Software, 101, 1–9. https://doi.org/10.1016/j.envsoft.2017.12.001.",
+  "doi": "10.1016/j.envsoft.2017.12.001"
+ },
+ {
+  "n": 62,
+  "tema": "Fuga de información y validación por grupos",
+  "ref": "Ambroise, C., & McLachlan, G. J. (2002). Selection bias in gene extraction on the basis of microarray gene-expression data. Proceedings of the National Academy of Sciences, 99(10), 6562–6566. https://doi.org/10.1073/pnas.102102699.",
+  "doi": "10.1073/pnas.102102699"
+ },
+ {
+  "n": 63,
+  "tema": "Fuga de información y validación por grupos",
+  "ref": "Varma, S., & Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics, 7(1), 91. https://doi.org/10.1186/1471-2105-7-91.",
+  "doi": "10.1186/1471-2105-7-91"
+ },
+ {
+  "n": 64,
+  "tema": "Fuga de información y validación por grupos",
+  "ref": "Efron, B. (1979). Bootstrap Methods: Another Look at the Jackknife. The Annals of Statistics, 7(1), 1–26. https://doi.org/10.1214/aos/1176344552.",
+  "doi": "10.1214/aos/1176344552"
+ },
+ {
+  "n": 65,
+  "tema": "Predicción conformal",
+  "ref": "Vovk, V., Gammerman, A., & Shafer, G. (2005). Algorithmic learning in a random world. Springer. https://doi.org/10.1007/b106715.",
+  "doi": "10.1007/b106715"
+ },
+ {
+  "n": 66,
+  "tema": "Predicción conformal",
+  "ref": "Papadopoulos, H., Proedrou, K., Vovk, V., & Gammerman, A. (2002). Inductive Confidence Machines for Regression. In Machine Learning: ECML 2002 (Lecture Notes in Computer Science, Vol. 2430, pp. 345–356). Springer. https://doi.org/10.1007/3-540-36755-1_29.",
+  "doi": "10.1007/3-540-36755-1_29"
+ },
+ {
+  "n": 67,
+  "tema": "Predicción conformal",
+  "ref": "Lei, J., G’Sell, M., Rinaldo, A., Tibshirani, R. J., & Wasserman, L. (2018). Distribution-Free Predictive Inference for Regression. Journal of the American Statistical Association, 113(523), 1094–1111. https://doi.org/10.1080/01621459.2017.1307116.",
+  "doi": "10.1080/01621459.2017.1307116"
+ },
+ {
+  "n": 68,
+  "tema": "Predicción conformal",
+  "ref": "Barber, R. F., Candès, E. J., Ramdas, A., & Tibshirani, R. J. (2021). Predictive inference with the jackknife+. The Annals of Statistics, 49(1), 486–507. https://doi.org/10.1214/20-AOS1965.",
+  "doi": "10.1214/20-AOS1965"
+ },
+ {
+  "n": 69,
+  "tema": "Predicción conformal",
+  "ref": "Barber, R. F., Candès, E. J., Ramdas, A., & Tibshirani, R. J. (2023). Conformal prediction beyond exchangeability. The Annals of Statistics, 51(2), 816–845. https://doi.org/10.1214/23-AOS2276.",
+  "doi": "10.1214/23-AOS2276"
+ },
+ {
+  "n": 70,
+  "tema": "Predicción conformal",
+  "ref": "Dunn, R., Wasserman, L., & Ramdas, A. (2023). Distribution-Free Prediction Sets for Two-Layer Hierarchical Models. Journal of the American Statistical Association, 118(544), 2491–2502. https://doi.org/10.1080/01621459.2022.2060112.",
+  "doi": "10.1080/01621459.2022.2060112"
+ },
+ {
+  "n": 71,
+  "tema": "Predicción conformal",
+  "ref": "Angelopoulos, A. N., & Bates, S. (2023). Conformal Prediction: A Gentle Introduction. Foundations and Trends® in Machine Learning, 16(4), 494–591. https://doi.org/10.1561/2200000101.",
+  "doi": "10.1561/2200000101"
+ },
+ {
+  "n": 72,
+  "tema": "Reproducibilidad y datos abiertos",
+  "ref": "Peng, R. D. (2011). Reproducible Research in Computational Science. Science, 334(6060), 1226–1227. https://doi.org/10.1126/science.1213847.",
+  "doi": "10.1126/science.1213847"
+ },
+ {
+  "n": 73,
+  "tema": "Reproducibilidad y datos abiertos",
+  "ref": "Sandve, G. K., Nekrutenko, A., Taylor, J., & Hovig, E. (2013). Ten Simple Rules for Reproducible Computational Research. PLoS Computational Biology, 9(10), e1003285. https://doi.org/10.1371/journal.pcbi.1003285.",
+  "doi": "10.1371/journal.pcbi.1003285"
+ },
+ {
+  "n": 74,
+  "tema": "Reproducibilidad y datos abiertos",
+  "ref": "Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J., Appleton, G., Axton, M., Baak, A., Blomberg, N., Boiten, J.-W., da Silva Santos, L. B., Bourne, P. E., Bouwman, J., Brookes, A. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T., Finkers, R., … Mons, B. (2016). The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3(1), 160018. https://doi.org/10.1038/sdata.2016.18.",
+  "doi": "10.1038/sdata.2016.18"
+ },
+ {
+  "n": 75,
+  "tema": "Reproducibilidad y datos abiertos",
+  "ref": "Hutson, M. (2018). Artificial intelligence faces reproducibility crisis. Science, 359(6377), 725–726. https://doi.org/10.1126/science.359.6377.725.",
+  "doi": "10.1126/science.359.6377.725"
+ },
+ {
+  "n": 76,
+  "tema": "Equidad y ética",
+  "ref": "Romano, Y., Barber, R. F., Sabatti, C., & Candès, E. (2020). With malice toward none: Assessing uncertainty via equalized coverage. Harvard Data Science Review, 2(2). https://doi.org/10.1162/99608f92.03f00592.",
+  "doi": "10.1162/99608f92.03f00592"
+ },
+ {
+  "n": 77,
+  "tema": "Equidad y ética",
+  "ref": "Chouldechova, A. (2017). Fair prediction with disparate impact: A study of bias in recidivism prediction instruments. Big Data, 5(2), 153–163. https://doi.org/10.1089/big.2016.0047.",
+  "doi": "10.1089/big.2016.0047"
+ },
+ {
+  "n": 78,
+  "tema": "Equidad y ética",
+  "ref": "Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., & Gebru, T. (2019). Model cards for model reporting. In Proceedings of the Conference on Fairness, Accountability, and Transparency (pp. 220–229). https://doi.org/10.1145/3287560.3287596.",
+  "doi": "10.1145/3287560.3287596"
+ },
+ {
+  "n": 79,
+  "tema": "Predicción conformal",
+  "ref": "Sadinle, M., Lei, J., & Wasserman, L. (2019). Least ambiguous set-valued classifiers with bounded error levels. Journal of the American Statistical Association, 114(525), 223–234. https://doi.org/10.1080/01621459.2017.1395341.",
+  "doi": "10.1080/01621459.2017.1395341"
+ },
+ {
+  "n": 80,
+  "tema": "Equidad y ética",
+  "ref": "Caliskan, A., Bryson, J. J., & Narayanan, A. (2017). Semantics derived automatically from language corpora contain human-like biases. Science, 356(6334), 183–186. https://doi.org/10.1126/science.aal4230.",
+  "doi": "10.1126/science.aal4230"
+ },
+ {
+  "n": 81,
+  "tema": "Equidad y ética",
+  "ref": "Hardt, M., Price, E., & Srebro, N. (2016). Equality of opportunity in supervised learning. In Advances in Neural Information Processing Systems 29 (pp. 3315–3323).",
+  "doi": null
+ },
+ {
+  "n": 82,
+  "tema": "Marco legal",
+  "ref": "Congreso de la República del Perú. (2011). Ley N.° 29733, Ley de Protección de Datos Personales. Diario Oficial El Peruano, 3 de julio de 2011.",
+  "doi": null
+ },
+ {
+  "n": 83,
+  "tema": "Marco legal",
+  "ref": "Ministerio de Justicia y Derechos Humanos. (2024). Decreto Supremo N.° 016-2024-JUS, que aprueba el Reglamento de la Ley N.° 29733, Ley de Protección de Datos Personales. Diario Oficial El Peruano, 30 de noviembre de 2024.",
+  "doi": null
+ },
+ {
+  "n": 84,
+  "tema": "Marco legal",
+  "ref": "Congreso de la República del Perú. (2023). Ley N.° 31814, Ley que promueve el uso de la inteligencia artificial en favor del desarrollo económico y social del país. Diario Oficial El Peruano, 5 de julio de 2023.",
+  "doi": null
+ },
+ {
+  "n": 85,
+  "tema": "Marco legal",
+  "ref": "Presidencia del Consejo de Ministros. (2025). Decreto Supremo N.° 115-2025-PCM, que aprueba el Reglamento de la Ley N.° 31814. Diario Oficial El Peruano, 9 de septiembre de 2025.",
+  "doi": null
+ }
+]

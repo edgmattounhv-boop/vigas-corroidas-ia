@@ -44,3 +44,19 @@ Este agregado no modifica las hipótesis anteriores. Para las tareas de las sesi
 > ¿Puede un modelo de aprendizaje automático, a partir de la geometría, los materiales y el nivel de corrosión, identificar las vigas en las que el método de flexión de la Norma E.060 / ACI 318 (con el área corroída y la fluencia original del acero) sobrestima la capacidad residual?
 
 La pregunta principal, el factor de corrección (H1) y los límites inferiores (H3) siguen pendientes para la Unidad III. La comparación entre validación al azar y validación por programa (H2) se adelantó como complemento: ver `notebooks/S56_complementos_figuras.ipynb` y la decisión D29.
+
+## Agregado del 2026-12-05 · Resultado de las pruebas (avance del artículo)
+
+Este agregado no modifica las hipótesis. Registra el resultado de las pruebas que estaban pendientes, después de corregir fy0 en 8 vigas (decisión D30). Código y salidas: `notebooks/S910_H1_H2_H3_avance_articulo.ipynb`; tablas en `resultados/articulo/`.
+
+- **H1 (refutada con la variante B, la que usa el ingeniero).** En programas no usados para calibrar, el factor que varía con ηm no reduce el error frente al factor único: raíz del error cuadrático medio en log 0,3625 frente a 0,3628 (diferencia −0,0003; IC 95 % por programa −0,013 a 0,009). Con la variante A el factor lineal reduce el error en 0,014 (IC −0,028 a 0,003), lo que refleja el doble descuento de la variante A más que un efecto de la corrosión.
+- **H2 (sostenida también en regresión).** Random Forest: 0,157 ± 0,003 con validación aleatoria y 0,394 ± 0,016 por programa (R² 0,80 frente a −0,28). La brecha mínima entre repeticiones (0,205) supera con amplitud la variación entre repeticiones (0,015).
+- **H3 (sostenida).** Con Random Forest y confiabilidad declarada de 90 %, la calibración aleatoria cubre 64 % de las vigas de programas no vistos; la calibración por programa, 88 %. Con 95 %: 76 % frente a 94 %.
+
+## Agregado del 2026-12-09 · Análisis exploratorios del artículo final
+
+Estos análisis se definieron después del registro del 14 de noviembre y **no** son pruebas de las hipótesis registradas; se reportan como exploratorios (decisiones D33 a D35; cuaderno `notebooks/S1112_analisis_exploratorios_articulo_final.ipynb`).
+
+- **Variables sustitutas.** El programa de cada viga se reconoce en el 97,5 % de los casos con los 85 predictores y en el 97,3 % sin las variables de procedimiento (azar: 15,9 %). Explica el mecanismo detrás de H2.
+- **Cobertura por subgrupos.** El límite inferior del factor único calibrado por programa cubre el 100 % de las vigas sin corrosión, el 83,9 % de las de 0 a 10 % de pérdida y el 83,6 % de las de más de 20 %. Un umbral por banda no corrige la banda de 0 a 10 % (81,8 %) y baja el límite a 0,55-0,59·Mn en vigas corroídas.
+- **Triaje conformal.** En programas no vistos el clasificador tiene AUC 0,43; calibrado por programa cubre el 84,4 % y responde «no estoy seguro» en el 69,9 % de las vigas.

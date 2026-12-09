@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "Si usas este material, cítalo con estos datos."
+title: "Capacidad residual a flexión de vigas de concreto armado corroídas: límites inferiores confiables validados por programa experimental (datos curados, código y artículo final)"
+version: 4.0.0
+date-released: 2026-12-09
+authors:
+  - family-names: "Matto Pablo"
+    given-names: "Edgar Grimaldo"
+    affiliation: "Universidad Nacional Hermilio Valdizán; Universidad Peruana Unión"
+  - family-names: "Felipa Alejos"
+    given-names: "Heinz"
+  - family-names: "Pérez Muñoz"
+    given-names: "Greysi"
+  - family-names: "Málaga Yllpa"
+    given-names: "Yaser"
+  - family-names: "Carranza"
+    given-names: "Jeferson"
+repository-code: "https://github.com/edgmattounhv-boop/vigas-corroidas-ia"
+license: MIT
+keywords:
+  - corroded reinforced concrete beams
+  - residual flexural capacity
+  - machine learning
+  - grouped cross-validation
+  - conformal prediction
+  - fairness audit
+references:
+  - type: dataset
+    title: "Monotonic Flexural Testing of Corroded Reinforced Concrete Beams Database"
+    authors:
+      - family-names: "Matthews"
+        given-names: "Benjamin"
+      - family-names: "Palermo"
+        given-names: "Alessandro"
+      - family-names: "Scott"
+        given-names: "Allan"
+    year: 2023
+    doi: "10.5281/zenodo.8062007"
+    license: CC-BY-4.0

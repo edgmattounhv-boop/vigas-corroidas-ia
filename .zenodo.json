@@ -1,0 +1,46 @@
+{
+  "title": "Capacidad residual a flexión de vigas de concreto armado corroídas: límites inferiores confiables validados por programa experimental (datos curados, código y artículo final)",
+  "upload_type": "software",
+  "description": "Código en R y Python, datos curados (697 vigas de 53 programas experimentales, derivados de Matthews, Palermo y Scott, 2023, DOI 10.5281/zenodo.8062007, CC BY 4.0), registro de decisiones e hipótesis registradas del proyecto sobre la capacidad residual a flexión de vigas de concreto armado corroídas: momento normativo ACI 318-19 / E.060, factor de corrección, validación por programa experimental y límites inferiores por predicción conformal. La versión 4.0.0 agrega los análisis exploratorios (variables sustitutas, auditoría de cobertura por subgrupos, calibración conformal por banda y triaje conformal), la ficha de equidad y el artículo final.",
+  "creators": [
+    {
+      "name": "Matto Pablo, Edgar Grimaldo",
+      "affiliation": "Universidad Nacional Hermilio Valdizán; Universidad Peruana Unión"
+    },
+    {
+      "name": "Felipa Alejos, Heinz"
+    },
+    {
+      "name": "Pérez Muñoz, Greysi"
+    },
+    {
+      "name": "Málaga Yllpa, Yaser"
+    },
+    {
+      "name": "Carranza, Jeferson"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "corroded reinforced concrete beams",
+    "residual flexural capacity",
+    "machine learning",
+    "grouped cross-validation",
+    "conformal prediction",
+    "fairness audit"
+  ],
+  "language": "spa",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.8062007",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.1016/j.dibe.2024.100527",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "version": "4.0.0"
+}

@@ -1,0 +1,9 @@
+,,RMSElog,RMSElog,R2,R2
+,,mean,std,mean,std
+modelo,esquema,,,,
+ElasticNet,aleatoria,0.321,0.002,0.153,0.012
+ElasticNet,por_programa,0.382,0.015,-0.2,0.095
+Factor_unico,aleatoria,0.349,0.001,-0.003,0.003
+Factor_unico,por_programa,0.365,0.005,-0.095,0.033
+RandomForest,aleatoria,0.157,0.003,0.796,0.007
+RandomForest,por_programa,0.394,0.016,-0.282,0.1
