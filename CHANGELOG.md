@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes del proyecto se anotan aquí, del más reciente al más antiguo.
 
+## [Sin versión] — 2026-12-09 · DOI de Zenodo
+
+### Cambiado
+- DOI asignado por Zenodo al publicar v4.0.0: 10.5281/zenodo.25020969 (versión) y 10.5281/zenodo.25020968 (todas las versiones). Se agregó a `README.md` (insignia), `CITATION.cff` y a la sección de disponibilidad del artículo (`docs/Articulo_final_Matto_et_al.docx` y `.pdf`).
+
 ## [4.0.0] — 2026-12-09 · Artículo final (etiqueta v4.0.0)
 
 ### Agregado

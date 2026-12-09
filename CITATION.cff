@@ -2,6 +2,14 @@ cff-version: 1.2.0
 message: "Si usas este material, cítalo con estos datos."
 title: "Capacidad residual a flexión de vigas de concreto armado corroídas: límites inferiores confiables validados por programa experimental (datos curados, código y artículo final)"
 version: 4.0.0
+doi: "10.5281/zenodo.25020968"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25020968"
+    description: "DOI de todas las versiones (remite a la más reciente)"
+  - type: doi
+    value: "10.5281/zenodo.25020969"
+    description: "DOI de la versión v4.0.0"
 date-released: 2026-12-09
 authors:
   - family-names: "Matto Pablo"

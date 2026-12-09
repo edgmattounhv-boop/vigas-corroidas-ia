@@ -1,11 +1,13 @@
 # Capacidad residual a flexión de vigas de concreto armado corroídas
 
+[![DOI](https://zenodo.org/badge/github/1457514592.svg)](https://doi.org/10.5281/zenodo.25020968)
+
 **Título provisional:** Evaluación de la capacidad residual a flexión de vigas de concreto armado corroídas con aprendizaje automático: límites inferiores confiables y validación por programa experimental para la toma de decisiones en campo.
 
 **Curso:** Ciencia de datos e IA aplicada · Escuela de Posgrado, Universidad Peruana Unión
 **Autores:** Edgar Grimaldo Matto Pablo (autor principal), Heinz Felipa Alejos, Greysi Pérez Muñoz, Yaser Málaga Yllpa y Jeferson Carranza
 **Estado:** artículo final (versión v4.0.0): H1, H2 y H3, análisis exploratorios de equidad y triaje conformal, y el artículo en `docs/Articulo_final_Matto_et_al.docx` y `.pdf`
-**Licencia:** código MIT; datos CC BY 4.0 (ver `LICENSE`). **Cómo citar:** ver `CITATION.cff` (el DOI de Zenodo se agrega al publicar la versión).
+**Licencia:** código MIT; datos CC BY 4.0 (ver `LICENSE`). **DOI (Zenodo):** versión v4.0.0 https://doi.org/10.5281/zenodo.25020969; todas las versiones https://doi.org/10.5281/zenodo.25020968. **Cómo citar:** ver `CITATION.cff`.
 
 ## De qué trata el proyecto
 
